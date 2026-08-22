@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICICI Bank — Auto Loan Intelligence Hub | May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --o:#FF4D00; --og:#FF6B1A; --gold:#FFCA28; --cyan:#00D4FF;
+  --pink:#FF2D9B; --green:#00E676; --red:#FF1744; --violet:#B24BF3;
+  --lime:#C6F135; --amber:#FFB300;
+  --bg:#06010F; --bg2:#0B0120; --bg3:#100230; --bg4:#1A0545;
+  --sur:#120328; --sur2:#1C0840; --sur3:#250D55;
+  --text:#F0EAFF; --dim:#9B80CC; --bdr:rgba(178,75,243,0.18);
+  --obdr:rgba(255,77,0,0.3); --gbdr:rgba(255,202,40,0.22);
+  --glow:0 0 40px rgba(255,77,0,0.45);
+  --cglow:0 0 24px rgba(0,212,255,0.35);
+  --vglow:0 0 30px rgba(178,75,243,0.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;
+}
+
+/* ─── ANIMATED BACKGROUND ─── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 5%, rgba(255,77,0,0.14) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 60% at 85% 85%, rgba(0,212,255,0.10) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 40% at 60% 40%, rgba(178,75,243,0.13) 0%,transparent 60%),
+    radial-gradient(ellipse 35% 30% at 30% 75%, rgba(0,230,118,0.07) 0%,transparent 50%);
+  pointer-events:none;z-index:0;
+  animation:bgShift 12s ease-in-out infinite alternate;
+}
+@keyframes bgShift{
+  0%{opacity:1}
+  50%{opacity:0.75}
+  100%{opacity:1}
+}
+.grid-bg{
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(178,75,243,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(178,75,243,0.06) 1px,transparent 1px),
+    linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+  background-size:80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  pointer-events:none;z-index:0;
+  animation:gridPulse 10s ease-in-out infinite;
+}
+@keyframes gridPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+/* ─── PARTICLES ─── */
+.particle{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh) translateX(0) scale(0);opacity:0}
+  10%{opacity:1}
+  90%{opacity:0.3}
+  100%{transform:translateY(-10vh) translateX(var(--dx,0)) scale(1.5);opacity:0}
+}
+
+/* ─── HEADER ─── */
+.header{
+  position:relative;z-index:10;
+  background:linear-gradient(135deg,rgba(255,77,0,0.15) 0%,rgba(6,1,15,0.97) 35%,rgba(178,75,243,0.12) 70%,rgba(0,212,255,0.08) 100%);
+  border-bottom:2px solid transparent;
+  border-image:linear-gradient(90deg,var(--o),var(--violet),var(--cyan),var(--lime)) 1;
+  padding:0 32px;
+  backdrop-filter:blur(24px);
+}
+.header-inner{
+  max-width:1400px;margin:0 auto;
+  display:flex;align-items:center;gap:24px;
+  padding:18px 0;
+  flex-wrap:wrap;
+}
+.logo-wrap{
+  position:relative;flex-shrink:0;
+  animation:logoGlow 3s ease-in-out infinite;
+}
+@keyframes logoGlow{
+  0%,100%{filter:drop-shadow(0 0 10px rgba(255,77,0,0.6))}
+  50%{filter:drop-shadow(0 0 24px rgba(255,77,0,1)) drop-shadow(0 0 50px rgba(178,75,243,0.5))}
+}
+.logo-bg{
+  background:linear-gradient(135deg,var(--o),#CC2900,var(--violet));
+  padding:10px 18px;border-radius:12px;
+  display:flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 24px rgba(255,77,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+}
+.logo-bg::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent 60%);
+  border-radius:12px;
+}
+.logo-bg::after{
+  content:'';position:absolute;
+  top:-50%;left:-60%;width:40%;height:200%;
+  background:rgba(255,255,255,0.18);
+  transform:skewX(-20deg);
+  animation:shimmer 4s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%,100%{left:-60%}
+  50%{left:150%}
+}
+.logo-text{
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:800;
+  color:white;letter-spacing:3px;
+  position:relative;z-index:1;
+}
+.logo-sub{
+  font-size:8px;letter-spacing:2px;color:rgba(255,255,255,0.8);
+  position:relative;z-index:1;margin-top:2px;font-family:'Space Mono',monospace;
+}
+.header-title{flex:1;min-width:0}
+.header-title h1{
+  font-family:'Syne',sans-serif;
+  font-size:18px;font-weight:800;
+  background:linear-gradient(135deg,var(--o),var(--gold),var(--violet),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.header-title p{
+  font-size:11px;color:var(--dim);margin-top:4px;
+  font-family:'Space Mono',monospace;letter-spacing:0.5px;
+}
+.header-badges{display:flex;gap:8px;flex-wrap:wrap}
+.hbadge{
+  padding:5px 14px;border-radius:20px;font-size:10px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  font-family:'Space Mono',monospace;
+}
+.hbadge.orange{
+  background:linear-gradient(135deg,rgba(255,77,0,0.25),rgba(255,202,40,0.1));
+  border:1px solid rgba(255,77,0,0.5);color:var(--og);
+}
+.hbadge.cyan{
+  background:linear-gradient(135deg,rgba(0,212,255,0.12),rgba(178,75,243,0.08));
+  border:1px solid rgba(0,212,255,0.4);color:var(--cyan);
+}
+.hbadge.pulse{animation:badgePulse 2s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.7;transform:scale(0.97)}}
+
+/* ─── STATS BAR ─── */
+.stats-bar{
+  background:linear-gradient(90deg,rgba(255,77,0,0.10),rgba(178,75,243,0.06),rgba(0,212,255,0.07),rgba(255,77,0,0.10));
+  border-bottom:1px solid rgba(178,75,243,0.2);
+  padding:10px 0;position:relative;z-index:9;overflow-x:auto;overflow-y:hidden;
+}
+.stats-bar-inner{
+  max-width:1400px;margin:0 auto;padding:0 16px;
+  display:flex;gap:20px;align-items:center;min-width:max-content;
+}
+.stat-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;white-space:nowrap;
+}
+.stat-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.5s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px currentColor}50%{opacity:0.2}}
+.stat-val{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--cyan)}
+.stat-lbl{color:var(--dim);font-size:11px}
+
+/* ─── NAV TABS ─── */
+.nav-wrap{
+  position:sticky;top:0;z-index:20;
+  background:rgba(6,1,15,0.94);backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(178,75,243,0.2);
+  padding:0 16px;
+}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav-btn{
+  padding:14px 16px;border:none;background:transparent;
+  color:var(--dim);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;
+  cursor:pointer;transition:all 0.3s;white-space:nowrap;
+  position:relative;letter-spacing:0.3px;
+  border-bottom:2px solid transparent;flex-shrink:0;
+}
+.nav-btn::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--o),var(--violet),var(--cyan));
+  transform:scaleX(0);transition:transform 0.3s;border-radius:2px;
+}
+.nav-btn.active{color:var(--og);}
+.nav-btn.active::after{transform:scaleX(1)}
+.nav-btn:hover:not(.active){color:var(--text)}
+.nav-icon{margin-right:5px;font-size:13px}
+
+/* ─── MAIN CONTAINER ─── */
+.container{max-width:1400px;margin:0 auto;padding:24px 16px;position:relative;z-index:1}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTION HERO ─── */
+.section-hero{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:12px;
+}
+.section-hero h2{
+  font-family:'Syne',sans-serif;font-size:17px;font-weight:800;
+  background:linear-gradient(135deg,var(--text),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:0.5px;
+}
+.section-hero p{font-size:12px;color:var(--dim);margin-top:4px}
+
+/* ─── GRID LAYOUTS ─── */
+.calc-grid{display:grid;grid-template-columns:400px 1fr;gap:20px}
+.full-col{grid-column:1/-1}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+
+/* ─── CARDS ─── */
+.card{
+  background:linear-gradient(145deg,var(--sur) 0%,var(--sur2) 100%);
+  border:1px solid var(--bdr);border-radius:20px;padding:22px;
+  position:relative;overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(178,75,243,0.6),rgba(0,212,255,0.4),transparent);
+}
+.card:hover{border-color:rgba(178,75,243,0.3);box-shadow:0 0 30px rgba(178,75,243,0.08)}
+.card-glow{border-color:var(--obdr);box-shadow:var(--glow)}
+.card-glow::before{background:linear-gradient(90deg,transparent,rgba(255,77,0,0.7),rgba(178,75,243,0.4),transparent)}
+
+.card-title{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  color:var(--cyan);text-transform:uppercase;letter-spacing:2px;
+  margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.card-title-icon{
+  width:24px;height:24px;border-radius:8px;
+  background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(178,75,243,0.1));
+  border:1px solid rgba(0,212,255,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+  flex-shrink:0;
+}
+.card-title.orange{color:var(--og)}
+.card-title.orange .card-title-icon{background:linear-gradient(135deg,rgba(255,77,0,0.18),rgba(255,202,40,0.1));border-color:rgba(255,77,0,0.35)}
+
+/* ─── FORM ELEMENTS ─── */
+.form-group{margin-bottom:16px}
+.form-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:600;color:var(--dim);
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:7px;
+  flex-wrap:wrap;gap:4px;
+}
+.form-label-val{color:var(--cyan);font-family:'Space Mono',monospace;font-size:12px}
+select,input[type="number"]{
+  width:100%;padding:11px 14px;
+  background:rgba(26,5,69,0.8);border:1px solid rgba(178,75,243,0.2);
+  border-radius:12px;color:var(--text);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;
+  outline:none;transition:all 0.25s;
+}
+select:focus,input:focus{
+  border-color:rgba(178,75,243,0.6);
+  box-shadow:0 0 0 3px rgba(178,75,243,0.12),inset 0 0 0 1px rgba(178,75,243,0.15);
+}
+select option{background:var(--bg3)}
+
+/* ─── RANGE SLIDER ─── */
+.range-track{position:relative;margin-top:8px}
+input[type="range"]{
+  width:100%;-webkit-appearance:none;appearance:none;
+  height:5px;border-radius:3px;outline:none;border:none;
+  background:linear-gradient(90deg,var(--o) var(--pct,50%),rgba(178,75,243,0.2) var(--pct,50%));
+  padding:0;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;
+  background:linear-gradient(135deg,var(--o),var(--violet));
+  border-radius:50%;cursor:pointer;border:3px solid var(--bg);
+  box-shadow:0 0 14px rgba(255,77,0,0.7),0 0 28px rgba(178,75,243,0.4);
+  transition:transform 0.15s,box-shadow 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover{
+  transform:scale(1.25);
+  box-shadow:0 0 22px rgba(255,77,0,1),0 0 44px rgba(178,75,243,0.6);
+}
+.range-row{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:6px;font-family:'Space Mono',monospace}
+
+/* ─── CALC BUTTON ─── */
+.calc-btn{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--o) 0%,var(--violet) 60%,var(--cyan) 100%);
+  border:none;border-radius:14px;color:white;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;margin-top:8px;transition:all 0.3s;
+  letter-spacing:2px;text-transform:uppercase;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 32px rgba(255,77,0,0.35),0 4px 16px rgba(178,75,243,0.3);
+}
+.calc-btn::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transition:left 0.5s;
+}
+.calc-btn:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(255,77,0,0.5),0 8px 24px rgba(178,75,243,0.4)}
+.calc-btn:hover::before{left:100%}
+.calc-btn:active{transform:translateY(-1px)}
+
+/* ─── RESULT DISPLAY ─── */
+.result-hero{
+  background:linear-gradient(145deg,rgba(255,77,0,0.10) 0%,rgba(178,75,243,0.07) 50%,rgba(0,212,255,0.06) 100%);
+  border:1px solid rgba(255,77,0,0.35);border-radius:20px;
+  padding:24px;margin-bottom:16px;position:relative;overflow:hidden;
+}
+.result-hero::before{
+  content:'';position:absolute;top:-40%;right:-10%;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,77,0,0.15) 0%,transparent 70%);
+}
+.result-hero::after{
+  content:'';position:absolute;bottom:-30%;left:-5%;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(178,75,243,0.12) 0%,transparent 70%);
+}
+.result-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;font-family:'Syne',sans-serif}
+.result-big{
+  font-family:'Syne',sans-serif;
+  font-size:42px;font-weight:800;
+  background:linear-gradient(135deg,var(--o),var(--gold),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:countUp 0.5s ease;line-height:1;
+}
+@keyframes countUp{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.roi-strip{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(0,0,0,0.35);border:1px solid rgba(178,75,243,0.15);
+  border-radius:12px;padding:12px 16px;margin-top:16px;
+  flex-wrap:wrap;gap:10px;
+}
+.roi-main .roi-rate{
+  font-family:'Syne',sans-serif;font-size:24px;font-weight:800;
+  color:var(--cyan);
+}
+.roi-main .roi-lbl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.roi-side{text-align:right;min-width:60px}
+.roi-side .rsv{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--text)}
+.roi-side .rsl{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;margin-top:3px}
+
+/* ─── METRICS GRID ─── */
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media(max-width:480px){.metrics-grid{grid-template-columns:repeat(2,1fr)}}
+.metric{
+  background:rgba(0,0,0,0.4);border:1px solid rgba(178,75,243,0.12);
+  border-radius:14px;padding:12px 10px;text-align:center;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.metric::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(178,75,243,0.04),transparent);
+  border-radius:14px;
+}
+.metric:hover{border-color:rgba(178,75,243,0.3);transform:translateY(-2px);box-shadow:0 6px 20px rgba(178,75,243,0.15)}
+.metric-val{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:700;
+  color:var(--text);margin-bottom:4px;word-break:break-word;
+}
+.metric-val.orange{color:var(--og)}
+.metric-val.cyan{color:var(--cyan)}
+.metric-val.green{color:var(--green)}
+.metric-val.red{color:var(--red)}
+.metric-val.gold{color:var(--gold)}
+.metric-lbl{font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;font-family:'Syne',sans-serif;line-height:1.3}
+
+/* ─── EMI BAR ─── */
+.emi-section{margin-top:14px}
+.emi-bar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:4px}
+.emi-bar-lbl{font-size:11px;color:var(--dim)}
+.emi-bar-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--cyan)}
+.emi-track{height:8px;background:rgba(178,75,243,0.12);border-radius:4px;overflow:hidden}
+.emi-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--o),var(--violet),var(--cyan));
+  border-radius:4px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── AMORTIZATION TABLE ─── */
+.table-wrap{overflow-x:auto;margin-top:12px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:360px}
+thead th{
+  background:linear-gradient(135deg,rgba(255,77,0,0.12),rgba(178,75,243,0.08));
+  border-bottom:1px solid rgba(255,77,0,0.25);
+  padding:10px 12px;text-align:right;
+  font-family:'Syne',sans-serif;font-size:9px;font-weight:700;
+  color:var(--og);text-transform:uppercase;letter-spacing:1px;white-space:nowrap;
+}
+thead th:first-child{text-align:center}
+tbody td{
+  padding:9px 12px;text-align:right;
+  border-bottom:1px solid rgba(178,75,243,0.05);
+  font-family:'Space Mono',monospace;font-size:11px;
+  transition:background 0.2s;white-space:nowrap;
+}
+tbody td:first-child{text-align:center;color:var(--dim);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px}
+tbody tr:hover td{background:rgba(178,75,243,0.04)}
+tbody tr.highlight td{background:rgba(255,77,0,0.07)}
+
+/* ─── BANNERS ─── */
+.banner{
+  border-radius:14px;padding:13px 16px;margin-bottom:16px;
+  font-size:12px;line-height:1.7;position:relative;overflow:hidden;
+}
+.banner::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:0}
+.banner.info{background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.22)}
+.banner.info::before{background:var(--cyan)}
+.banner.info{color:rgba(0,212,255,0.95)}
+.banner.warn{background:rgba(255,23,68,0.07);border:1px solid rgba(255,23,68,0.22)}
+.banner.warn::before{background:var(--red)}
+.banner.warn{color:rgba(255,100,120,0.95)}
+.banner.orange{background:rgba(255,77,0,0.08);border:1px solid rgba(255,77,0,0.28)}
+.banner.orange::before{background:var(--o)}
+.banner.orange{color:rgba(255,160,70,0.98)}
+.banner.gold{background:rgba(255,202,40,0.07);border:1px solid rgba(255,202,40,0.22)}
+.banner.gold::before{background:var(--gold)}
+.banner.gold{color:rgba(255,210,70,0.95)}
+.banner.green{background:rgba(0,230,118,0.07);border:1px solid rgba(0,230,118,0.22)}
+.banner.green{color:rgba(0,230,118,0.95)}
+.banner strong{font-weight:700}
+
+
+/* ─── TENURE NOTICE ─── */
+.tenure-notice{
+  background:rgba(255,202,40,0.08);border-left:3px solid var(--gold);
+  border-radius:0 12px 12px 0;padding:10px 14px;
+  font-size:11px;color:var(--gold);margin-bottom:12px;
+  font-family:'Space Mono',monospace;line-height:1.6;
+}
+
+/* ─── SECTION DIVIDER ─── */
+.sec-div{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  color:var(--violet);text-transform:uppercase;letter-spacing:2px;
+  margin:22px 0 12px;padding-bottom:10px;
+  border-bottom:1px solid rgba(178,75,243,0.2);
+  display:flex;align-items:center;gap:10px;
+}
+.sec-div::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(178,75,243,0.2),transparent)}
+
+/* ─── CHARGE ROWS ─── */
+.charge-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(178,75,243,0.06);
+  flex-wrap:wrap;gap:6px;
+}
+.charge-row:last-child{border-bottom:none}
+.charge-name{font-size:12px;color:var(--text);flex:1;min-width:120px}
+.charge-val{
+  font-family:'Space Mono',monospace;font-size:12px;
+  font-weight:700;color:var(--gold);text-align:right;
+}
+
+/* ─── KEY ASPECTS ─── */
+.aspect-list{list-style:none}
+.aspect-li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 0;border-bottom:1px solid rgba(178,75,243,0.06);
+}
+.aspect-li:last-child{border-bottom:none}
+.aspect-num{
+  background:linear-gradient(135deg,var(--o),var(--violet));
+  color:white;width:22px;height:22px;border-radius:6px;
+  font-size:10px;font-weight:800;display:flex;
+  align-items:center;justify-content:center;flex-shrink:0;
+  font-family:'Syne',sans-serif;
+}
+.aspect-text{font-size:12px;line-height:1.6;color:rgba(240,234,255,0.85)}
+
+/* ─── REFERENCE TABLE ─── */
+.ref-table{width:100%;border-collapse:collapse;font-size:12px}
+.ref-table thead th{
+  background:linear-gradient(135deg,rgba(255,77,0,0.15),rgba(178,75,243,0.1));
+  border:1px solid rgba(255,77,0,0.18);
+  padding:10px 12px;text-align:center;
+  font-family:'Syne',sans-serif;font-size:9px;color:var(--og);
+  letter-spacing:1px;text-transform:uppercase;white-space:nowrap;
+}
+.ref-table tbody td{
+  padding:9px 12px;text-align:center;
+  border:1px solid rgba(178,75,243,0.06);
+  font-family:'Space Mono',monospace;font-size:11px;white-space:nowrap;
+}
+.ref-table tbody tr:nth-child(even) td{background:rgba(178,75,243,0.025)}
+.ref-table .seg-cell{text-align:left;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;color:var(--dim)}
+.ref-table .gold-row td{color:var(--gold)}
+
+/* ─── OEM DISCOUNT CARDS ─── */
+.oem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.oem-card{
+  background:linear-gradient(145deg,var(--sur),var(--sur2));
+  border:1px solid var(--bdr);border-radius:16px;padding:18px;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.oem-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--o),var(--violet),var(--cyan),var(--lime));
+  opacity:0;transition:opacity 0.3s;
+}
+.oem-card:hover{border-color:rgba(255,77,0,0.35);transform:translateY(-4px);box-shadow:0 14px 44px rgba(255,77,0,0.14),0 6px 20px rgba(178,75,243,0.1)}
+.oem-card:hover::before{opacity:1}
+.oem-manufacturer{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  color:var(--og);text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:7px;
+}
+.oem-model{font-size:13px;font-weight:700;color:var(--text);margin-bottom:9px;font-family:'Plus Jakarta Sans',sans-serif}
+.oem-discount{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,rgba(255,202,40,0.14),rgba(255,77,0,0.08));
+  border:1px solid rgba(255,202,40,0.28);
+  border-radius:8px;padding:5px 11px;margin-bottom:7px;
+}
+.oem-discount-val{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:800;
+  color:var(--gold);
+}
+.oem-discount-lbl{font-size:10px;color:var(--dim)}
+.oem-special{
+  font-size:10px;color:rgba(0,212,255,0.85);
+  background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.18);
+  border-radius:6px;padding:4px 10px;display:inline-block;margin-top:4px;
+}
+.oem-validity{font-size:10px;color:var(--dim);margin-top:6px;font-family:'Space Mono',monospace}
+.oem-target{font-size:10px;color:rgba(255,77,0,0.85)}
+.oem-models-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.oem-model-tag{
+  font-size:10px;padding:3px 8px;border-radius:4px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(178,75,243,0.12);
+  color:var(--dim);
+}
+.oem-ev-tag{
+  background:rgba(0,230,118,0.09);border-color:rgba(0,230,118,0.25);
+  color:var(--green);
+}
+
+/* ─── ELIGIBILITY SECTION ─── */
+.elig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.elig-card{
+  background:var(--sur);border:1px solid var(--bdr);
+  border-radius:14px;padding:16px;
+  display:flex;align-items:flex-start;gap:12px;
+  transition:all 0.25s;
+}
+.elig-card:hover{border-color:rgba(178,75,243,0.3);background:var(--sur2)}
+.elig-icon{
+  font-size:20px;width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(178,75,243,0.08));
+  border:1px solid rgba(0,212,255,0.18);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.elig-title{font-size:11px;font-weight:700;color:var(--cyan);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.5px;font-family:'Syne',sans-serif}
+.elig-desc{font-size:11px;color:var(--dim);line-height:1.5}
+
+/* ─── DOCS SECTION ─── */
+.docs-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.doc-tab{
+  padding:7px 16px;border-radius:8px;font-size:11px;font-weight:600;
+  border:1px solid rgba(178,75,243,0.18);background:var(--sur);color:var(--dim);
+  cursor:pointer;transition:all 0.2s;font-family:'Plus Jakarta Sans',sans-serif;
+}
+.doc-tab.active{background:rgba(255,77,0,0.14);border-color:rgba(255,77,0,0.35);color:var(--og)}
+.doc-content{display:none}
+.doc-content.active{display:block}
+.doc-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.doc-item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--sur);border:1px solid var(--bdr);
+  border-radius:10px;padding:11px 13px;font-size:12px;
+  transition:all 0.2s;
+}
+.doc-item:hover{border-color:rgba(178,75,243,0.25);background:var(--sur2)}
+.doc-check{color:var(--green);font-size:14px;flex-shrink:0}
+
+/* ─── FORECLOSURE ─── */
+.fc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:600px){.fc-grid{grid-template-columns:1fr}}
+
+/* ─── FOOTER ─── */
+.footer{
+  background:linear-gradient(180deg,transparent,rgba(6,1,15,0.99));
+  border-top:1px solid rgba(178,75,243,0.15);padding:28px 16px;
+  text-align:center;position:relative;z-index:5;margin-top:40px;
+}
+.footer-logo{
+  font-family:'Syne',sans-serif;font-size:18px;font-weight:800;
+  background:linear-gradient(135deg,var(--o),var(--gold),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:8px;
+}
+.footer p{font-size:11px;color:var(--dim);line-height:1.9;max-width:600px;margin:0 auto}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:rgba(178,75,243,0.35);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--violet)}
+
+/* ─── RESPONSIVE / PORTRAIT FIX ─── */
+@media(max-width:768px){
+  .header-inner{gap:10px;padding:14px 0}
+  .header-title h1{font-size:14px}
+  .container{padding:16px 12px}
+  .nav-wrap{padding:0 8px}
+  .stats-bar-inner{gap:14px;padding:0 12px}
+  .metrics-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .result-big{font-size:30px}
+  .roi-strip{gap:8px;padding:10px 12px}
+  .roi-main .roi-rate{font-size:20px}
+  .card{padding:16px}
+  .result-hero{padding:18px}
+  .oem-grid{grid-template-columns:1fr}
+  .elig-grid{grid-template-columns:1fr}
+  .doc-list{grid-template-columns:1fr}
+  .fc-grid{grid-template-columns:1fr}
+  .ref-table{font-size:10px}
+  .ref-table thead th,.ref-table tbody td{padding:7px 8px;font-size:9px}
+}
+@media(max-width:480px){
+  .header-title h1{font-size:12px;letter-spacing:0}
+  .header-badges{display:none}
+  .result-big{font-size:26px}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .roi-strip{flex-direction:column;align-items:flex-start;gap:10px}
+  .roi-side{text-align:left}
+  .calc-grid{grid-template-columns:1fr}
+  .oem-discount{flex-wrap:wrap}
+  select,input[type="number"]{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- Background Grid -->
+<div class="grid-bg"></div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <div class="logo-bg">
+        <div>
+          <div class="logo-text">ICICI</div>
+          <div class="logo-sub">BANK LIMITED</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-title">
+      <h1>AUTO LOAN INTELLIGENCE HUB</h1>
+      <p>▸ Voice Strategy Team &nbsp;|&nbsp; Pricing Grid v4.2 &nbsp;|&nbsp; May 2026 Edition</p>
+    </div>
+    <div class="header-badges">
+      <div class="hbadge orange pulse">● LIVE GRID</div>
+      <div class="hbadge cyan">UPDATED 15 MAY 2026</div>
+      <div class="hbadge orange">OEM OFFERS ACTIVE</div>
+    </div>
+  </div>
+</header>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-item"><div class="stat-dot"></div><span class="stat-lbl">New Car ROI From</span>&nbsp;<span class="stat-val">8.20%</span></div>
+    <div class="stat-item"><div class="stat-dot" style="background:var(--cyan)"></div><span class="stat-lbl">Pre-Owned From</span>&nbsp;<span class="stat-val">9.75%</span></div>
+    <div class="stat-item"><div class="stat-dot" style="background:var(--gold)"></div><span class="stat-lbl">Max Tenure</span>&nbsp;<span class="stat-val">84 Months</span></div>
+    <div class="stat-item"><div class="stat-dot" style="background:var(--green)"></div><span class="stat-lbl">Max LTV</span>&nbsp;<span class="stat-val">100%</span></div>
+    <div class="stat-item"><div class="stat-dot" style="background:var(--pink)"></div><span class="stat-lbl">Customer Care</span>&nbsp;<span class="stat-val">1800-1080</span></div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="switchTab('new-car',this)"><span class="nav-icon">🚗</span>New Car EMI</button>
+    <button class="nav-btn" onclick="switchTab('used-car',this)"><span class="nav-icon">🔄</span>Pre-Owned Car</button>
+    <button class="nav-btn" onclick="switchTab('icici-group',this)"><span class="nav-icon">🏢</span>ICICI Group</button>
+    <button class="nav-btn" onclick="switchTab('oem-offers',this)"><span class="nav-icon">🎁</span>OEM Offers</button>
+    <button class="nav-btn" onclick="switchTab('eligibility',this)"><span class="nav-icon">✅</span>Eligibility & Docs</button>
+    <button class="nav-btn" onclick="switchTab('charges',this)"><span class="nav-icon">📋</span>Charges & Policy</button>
+    <button class="nav-btn" onclick="switchTab('grid-ref',this)"><span class="nav-icon">📊</span>Rate Grid</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ MAIN CONTENT ═══ -->
+<div class="container">
+
+<!-- ═══════ NEW CAR TAB ═══════ -->
+<div id="tab-new-car" class="tab-content active">
+  <div class="section-hero">
+    <div>
+      <h2>⚡ NEW CAR LOAN CALCULATOR</h2>
+      <p>Live EMI computation with CIBIL-based pricing grid — May 2026 rates</p>
+    </div>
+  </div>
+
+  <div class="calc-grid">
+    <!-- INPUTS -->
+    <div class="card card-glow">
+      <div class="card-title orange"><div class="card-title-icon">⚙</div>Loan Parameters</div>
+
+      <div class="form-group">
+        <div class="form-label">Customer Segment / CIBIL Score</div>
+        <select id="nc-segment" onchange="calcNewCar()">
+          <option value="750_fleet">≥750 & Entities (Upto CMR 6) / Fleet (>10 Cars)</option>
+          <option value="730_749">730–749 / Entities CMR 7–9</option>
+          <option value="lt730">&lt;730 / -1 / 0 / Blank / Fleet (non-FTU) / Commercial</option>
+          <option value="ftu">FTU / AIP & Any Other Segment</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Channel Type</div>
+        <select id="nc-channel" onchange="calcNewCar()">
+          <option value="outbound">Outbound (Standard Grid)</option>
+          <option value="inbound">Inbound (−40 bps from grid)</option>
+          <option value="aldd">ALDD / ALPA / STP (Best Rates)</option>
+          <option value="elite">Elite Corporates (Valid till 31 May 2026)</option>
+          <option value="superprime">Super Prime Corporates (Valid till 31 May 2026)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Loan Amount <span class="form-label-val" id="nc-amount-lbl">₹20L</span></div>
+        <div class="range-track">
+          <input type="range" id="nc-amount-range" min="100000" max="10000000" step="50000" value="2000000"
+            oninput="syncAmount('nc');calcNewCar()">
+          <div class="range-row"><span>₹1L</span><span>₹50L</span><span>₹1Cr</span></div>
+        </div>
+        <input type="number" id="nc-amount" value="2000000" placeholder="Enter amount in ₹"
+          onchange="syncFromInput('nc');calcNewCar()" style="margin-top:8px">
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Tenure <span class="form-label-val" id="nc-tenure-lbl">60 Months</span></div>
+        <div class="range-track">
+          <input type="range" id="nc-tenure-range" min="12" max="84" step="1" value="60"
+            oninput="syncTenure('nc');calcNewCar()">
+          <div class="range-row"><span>12m</span><span>48m</span><span>84m</span></div>
+        </div>
+        <input type="number" id="nc-tenure" value="60" min="12" max="84"
+          onchange="syncTenureFromInput('nc');calcNewCar()" style="margin-top:8px">
+      </div>
+
+      <div id="nc-tenure-notice" class="tenure-notice" style="display:none"></div>
+      <button class="calc-btn" onclick="calcNewCar()">⚡ CALCULATE EMI</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div>
+      <div class="result-hero">
+        <div class="result-lbl">Monthly EMI</div>
+        <div class="result-big" id="nc-emi">₹—</div>
+        <div class="roi-strip">
+          <div class="roi-main">
+            <div class="roi-lbl">Applied ROI (p.a.)</div>
+            <div class="roi-rate" id="nc-roi">—</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="nc-pf">—</div>
+            <div class="rsl">Processing Fee</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="nc-bracket">—</div>
+            <div class="rsl">Loan Bracket</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="nc-max-rate">—</div>
+            <div class="rsl">Max Rate / PF</div>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-val orange" id="nc-total-interest">—</div><div class="metric-lbl">Total Interest</div></div>
+          <div class="metric"><div class="metric-val cyan" id="nc-total-payment">—</div><div class="metric-lbl">Total Payment</div></div>
+          <div class="metric"><div class="metric-val green" id="nc-emi-lakh">—</div><div class="metric-lbl">EMI per Lakh</div></div>
+          <div class="metric"><div class="metric-val gold" id="nc-cost-ratio">—</div><div class="metric-lbl">Interest Ratio</div></div>
+        </div>
+        <div class="emi-section">
+          <div class="emi-bar-row"><span class="emi-bar-lbl">Principal Component</span><span class="emi-bar-pct" id="nc-prin-pct">—</span></div>
+          <div class="emi-track"><div class="emi-fill" id="nc-prin-bar" style="width:0%"></div></div>
+          <div class="emi-bar-row" style="margin-top:6px"><span class="emi-bar-lbl">Interest Component</span><span class="emi-bar-pct" id="nc-int-pct">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="card-title-icon">📅</div>Amortization Schedule (First 12 Months)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mo.</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+            <tbody id="nc-amort-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PRE-OWNED TAB ═══════ -->
+<div id="tab-used-car" class="tab-content">
+  <div class="banner orange">
+    🔄 <strong>Pre-Owned Car Business — Renamed from AL Used Car.</strong> Effective 8th May 2026. Grid applicable for <strong>24 to 84 months</strong> only. Max ROI 16.50%.
+  </div>
+  <div class="calc-grid">
+    <div class="card card-glow">
+      <div class="card-title orange"><div class="card-title-icon">🔄</div>Pre-Owned Loan Parameters</div>
+
+      <div class="form-group">
+        <div class="form-label">Customer Segment / CIBIL</div>
+        <select id="uc-segment" onchange="calcUsedCar()">
+          <option value="750">≥750 & Entities (Upto CMR 6)</option>
+          <option value="730_749">730–749 / Entities CMR 7–9</option>
+          <option value="lt730">&lt;730 / 0 / -1 & Blank</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Channel / Product Type</div>
+        <select id="uc-channel" onchange="calcUsedCar()">
+          <option value="outbound">Outbound (Standard)</option>
+          <option value="inbound">Inbound (−2% from Outbound, min rate applies)</option>
+          <option value="alpa_stp">ALPA STP — Used Car (SP, Refinance & Top-Up)</option>
+          <option value="icici_emp">ICICI Group Employees (Special till 31 May 2026)</option>
+          <option value="elite_corp">Elite & Super Prime Corporates (till 31 May 2026)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Loan Amount <span class="form-label-val" id="uc-amount-lbl">₹8L</span></div>
+        <div class="range-track">
+          <input type="range" id="uc-amount-range" min="100000" max="2000000" step="50000" value="800000"
+            oninput="syncAmount('uc');calcUsedCar()">
+          <div class="range-row"><span>₹1L</span><span>₹10L</span><span>₹20L+</span></div>
+        </div>
+        <input type="number" id="uc-amount" value="800000" onchange="syncFromInput('uc');calcUsedCar()" style="margin-top:8px">
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Tenure <span class="form-label-val" id="uc-tenure-lbl">60 Months</span></div>
+        <div class="range-track">
+          <input type="range" id="uc-tenure-range" min="24" max="84" step="1" value="60"
+            oninput="syncTenure('uc');calcUsedCar()">
+          <div class="range-row"><span>24m</span><span>54m</span><span>84m</span></div>
+        </div>
+        <input type="number" id="uc-tenure" value="60" min="24" max="84"
+          onchange="syncTenureFromInput('uc');calcUsedCar()" style="margin-top:8px">
+      </div>
+
+      <button class="calc-btn" onclick="calcUsedCar()">⚡ CALCULATE EMI</button>
+    </div>
+
+    <div>
+      <div class="result-hero">
+        <div class="result-lbl">Monthly EMI</div>
+        <div class="result-big" id="uc-emi">₹—</div>
+        <div class="roi-strip">
+          <div class="roi-main">
+            <div class="roi-lbl">Applied ROI (p.a.)</div>
+            <div class="roi-rate" id="uc-roi">—</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="uc-pf">16.50% Max</div>
+            <div class="rsl">Max Rate / PF</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="uc-min-rate">—</div>
+            <div class="rsl">Min Rate</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="uc-bracket">—</div>
+            <div class="rsl">Loan Bracket</div>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-val orange" id="uc-total-interest">—</div><div class="metric-lbl">Total Interest</div></div>
+          <div class="metric"><div class="metric-val cyan" id="uc-total-payment">—</div><div class="metric-lbl">Total Payment</div></div>
+          <div class="metric"><div class="metric-val green" id="uc-emi-lakh">—</div><div class="metric-lbl">EMI per Lakh</div></div>
+          <div class="metric"><div class="metric-val gold" id="uc-total-interest2">—</div><div class="metric-lbl">Interest Ratio</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="card-title-icon">📌</div>Key Aspects — Pre-Owned</div>
+        <ul class="aspect-list">
+          <li class="aspect-li"><div class="aspect-num">1</div><div class="aspect-text">Branch grid rate lower by <strong>2.00%</strong> for Pre-Owned Car Business subject to minimum grid rate</div></li>
+          <li class="aspect-li"><div class="aspect-num">2</div><div class="aspect-text">Low rate: Lower PO for Pre-Owned Car — 1:1 bps in Rate to PO conversion</div></li>
+          <li class="aspect-li"><div class="aspect-num">3</div><div class="aspect-text" style="color:var(--red)"><strong>Nil Payout</strong> for tenure ≤12 months in Used Car segment</div></li>
+          <li class="aspect-li"><div class="aspect-num">4</div><div class="aspect-text">Rate & PF approval together to be taken from single authority only</div></li>
+          <li class="aspect-li"><div class="aspect-num">5</div><div class="aspect-text">PF deviation up to 50% at ZH level</div></li>
+          <li class="aspect-li"><div class="aspect-num">6</div><div class="aspect-text">Other charges and stamp duty same as new cars. Max refinance = 140% of car valuation.</div></li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-title"><div class="card-title-icon">📅</div>Amortization (First 12 Months)</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mo.</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead>
+            <tbody id="uc-amort-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ICICI GROUP TAB ═══════ -->
+<div id="tab-icici-group" class="tab-content">
+  <div class="banner green">
+    ✅ <strong>Special Offer for ICICI Group Employees valid till 31st May 2026.</strong> Grid applicable for ≥39 months tenure (New Car). PPA codes verified from ICICI Group sheet.
+  </div>
+  <div class="calc-grid">
+    <div class="card card-glow">
+      <div class="card-title orange"><div class="card-title-icon">🏢</div>ICICI Group Employee Loan</div>
+
+      <div class="form-group">
+        <div class="form-label">PPA Code / Company</div>
+        <select id="ig-company" onchange="calcICICIGroup()">
+          <option value="PSTFF">PSTFF – ICICI Bank Limited</option>
+          <option value="PIPLI">PIPLI – ICICI Prudential Life Insurance</option>
+          <option value="PIPLA">PIPLA – ICICI Prud Life ADV</option>
+          <option value="PPRUG">PPRUG – ICICI Lombard General Ins Co Ltd</option>
+          <option value="PIWBT">PIWBT – ICICI Securities Limited</option>
+          <option value="PIHFC">PIHFC – ICICI Home Finance Co Limited</option>
+          <option value="PIAMC">PIAMC – ICICI Prudential Asset Management</option>
+          <option value="PICIC">PICIC – ICICI Limited</option>
+          <option value="PICYA">PICYA – ICICI Manipal Academy</option>
+          <option value="OTHER">Other ICICI Group Entity</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Car Type</div>
+        <select id="ig-car-type" onchange="calcICICIGroup()">
+          <option value="new">New Car (≥39 months)</option>
+          <option value="used">Pre-Owned / Used Car</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Loan Amount <span class="form-label-val" id="ig-amount-lbl">₹15L</span></div>
+        <div class="range-track">
+          <input type="range" id="ig-amount-range" min="100000" max="10000000" step="50000" value="1500000"
+            oninput="syncAmount('ig');calcICICIGroup()">
+          <div class="range-row"><span>₹1L</span><span>₹50L</span><span>₹1Cr</span></div>
+        </div>
+        <input type="number" id="ig-amount" value="1500000" onchange="syncFromInput('ig');calcICICIGroup()" style="margin-top:8px">
+      </div>
+
+      <div class="form-group">
+        <div class="form-label">Tenure <span class="form-label-val" id="ig-tenure-lbl">60 Months</span></div>
+        <div class="range-track">
+          <input type="range" id="ig-tenure-range" min="12" max="84" step="1" value="60"
+            oninput="syncTenure('ig');calcICICIGroup()">
+          <div class="range-row"><span>12m</span><span>48m</span><span>84m</span></div>
+        </div>
+        <input type="number" id="ig-tenure" value="60" min="12" max="84"
+          onchange="syncTenureFromInput('ig');calcICICIGroup()" style="margin-top:8px">
+      </div>
+
+      <button class="calc-btn" onclick="calcICICIGroup()">⚡ CALCULATE EMI</button>
+    </div>
+
+    <div>
+      <div class="result-hero">
+        <div class="result-lbl">Monthly EMI</div>
+        <div class="result-big" id="ig-emi">₹—</div>
+        <div class="roi-strip">
+          <div class="roi-main">
+            <div class="roi-lbl">Applied ROI (p.a.)</div>
+            <div class="roi-rate" id="ig-roi">—</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="ig-pf">Nil</div>
+            <div class="rsl">Processing Fee</div>
+          </div>
+          <div class="roi-side">
+            <div class="rsv" id="ig-code">PSTFF</div>
+            <div class="rsl">Company Code</div>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-val orange" id="ig-total-interest">—</div><div class="metric-lbl">Total Interest</div></div>
+          <div class="metric"><div class="metric-val cyan" id="ig-total-payment">—</div><div class="metric-lbl">Total Payment</div></div>
+          <div class="metric"><div class="metric-val green" id="ig-savings">₹0</div><div class="metric-lbl">Savings vs 9%</div></div>
+          <div class="metric"><div class="metric-val gold" id="ig-emi-lakh">—</div><div class="metric-lbl">EMI per Lakh</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><div class="card-title-icon">⭐</div>ICICI Group Benefits Summary</div>
+        <div class="banner info" style="margin-bottom:0">
+          ✦ <strong>New Car (≥39 months):</strong> 8.20% (Amt >₹20L) | 8.35% (Amt ≤₹20L) | PF: <strong>Nil</strong><br>
+          ✦ <strong>Pre-Owned Car:</strong> 9.75% (any amount) | PF: <strong>₹0</strong><br>
+          ✦ Special offer valid till <strong>31st May 2026</strong><br>
+          ✦ All 12 ICICI Group entities eligible (PSTFF, PIPLI, PPRUG, PIWBT, PIHFC, PIAMC, etc.)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ OEM OFFERS TAB ═══════ -->
+<div id="tab-oem-offers" class="tab-content">
+  <div class="section-hero">
+    <div>
+      <h2>🎁 OEM MANUFACTURER OFFERS</h2>
+      <p>Exclusive ICICI Bank partner offers on select car models — Valid till 31 May 2026</p>
+    </div>
+    <div class="hbadge orange pulse">● OEM LIVE</div>
+  </div>
+
+  <div class="banner gold">
+    💡 <strong>These are OEM cash discounts & benefits applicable over and above standard consumer offers.</strong> Special exclusive offers available for ICICI Bank Corporate customers. Validity: <strong>31 May 2026</strong> unless otherwise stated. All amounts are benefits/discounts on car purchase.
+  </div>
+
+  <div class="sec-div">Renault India Pvt Ltd</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Renault India Pvt Ltd</div>
+      <div class="oem-model">Kwid / Triber / Kiger</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹25,000</span><span class="oem-discount-lbl">Cash Discount</span></div></div>
+      <div class="oem-special">Special offer (over & above consumer offer)</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+      <div class="oem-target">🎯 Per select mapped companies</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Nissan Motor India Pvt Ltd</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Nissan Motor India</div>
+      <div class="oem-model">Nissan Magnite</div>
+      <div>
+        <div class="oem-discount"><span class="oem-discount-val">₹10,000</span><span class="oem-discount-lbl">on MY 25</span></div>
+        <div class="oem-discount" style="margin-left:8px"><span class="oem-discount-val">₹7,000</span><span class="oem-discount-lbl">on MY 26</span></div>
+      </div>
+      <div class="oem-special">Cash Discount over consumer offer</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+      <div class="oem-target">🎯 Per select mapped companies</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Mahindra & Mahindra Ltd</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Mahindra & Mahindra</div>
+      <div class="oem-model">XEV 9e</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹25,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-special">Special offer (over & above consumer offer)</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+      <div class="oem-target">🎯 ICICI Bank Customers</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Mahindra & Mahindra</div>
+      <div class="oem-model">BE 6</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹8 E</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Mahindra & Mahindra</div>
+      <div class="oem-model">BE 6 FE</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹23,500</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Mahindra & Mahindra</div>
+      <div class="oem-model">Kushaq / All Variants</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,20,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Skoda Auto Volkswagen India Pvt Ltd</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Skoda Auto VW India</div>
+      <div class="oem-model">Slavia</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹50,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-special">Special offer (over & above consumer offer)</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+      <div class="oem-target">🎯 ICICI Bank Corporate Customers</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Skoda Auto VW India</div>
+      <div class="oem-model">Kushaq / Kodiaq</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹50,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Skoda Auto VW India</div>
+      <div class="oem-model">Kyaq</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹50,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">VinFast Auto India Private Limited</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">VinFast Auto India</div>
+      <div class="oem-model">VF 5</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹1,54,000</span><span class="oem-discount-lbl">ICF to EV Exchange Bonus</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-special">*Special offer (over & above consumer offer)</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+      <div class="oem-target">🎯 ICICI Bank Corporate Customers</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">VinFast Auto India</div>
+      <div class="oem-model">VF 7</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹3,14,000</span><span class="oem-discount-lbl">ICF to EV Exchange Bonus</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">VinFast Auto India</div>
+      <div class="oem-model">VF MPV 7</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹1,94,000</span><span class="oem-discount-lbl">ICF to EV Exchange Bonus</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">VinFast Auto India</div>
+      <div class="oem-model">Limo Driver</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹84,000</span><span class="oem-discount-lbl">ICF to EV Exchange Bonus</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Toyota Kirloskar Motor</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Toyota Kirloskar Motor</div>
+      <div class="oem-model">Hyryder</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">₹1.70 Lakh</span><span class="oem-discount-lbl">Cash Discount</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag">Upto CMR 6</span><span class="oem-model-tag">Corporate</span><span class="oem-model-tag">Priority Delivery</span></div>
+      <div class="oem-special">Market offer — Per ICICI Bank Customers</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Tata Motors EV / Electric Vehicles</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors EV</div>
+      <div class="oem-model">Nexon / Altroz</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹50,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ EV</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026 | Per ICICI Bank customers</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors EV</div>
+      <div class="oem-model">Curvv.ev (All incl. Creative 4S)</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,30,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ EV</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors EV</div>
+      <div class="oem-model">Curvv.ev Creative / Accomplished</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹35,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ EV</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors EV</div>
+      <div class="oem-model">Tiger / Pearl / Nexon / Tiago Varients incl. KF</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹35,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ EV</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors EV</div>
+      <div class="oem-model">Zartv</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹35,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ EV</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Tata Motors PV — Passenger Vehicles</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors PV</div>
+      <div class="oem-model">Harrier All New Variant — Smart / Pure K / Adventure</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹25,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-special">Market offer</div>
+      <div class="oem-validity">⏱ Valid: 21 May 2026 | Per ICICI Bank Customers</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Tata Motors PV</div>
+      <div class="oem-model">Safari All New Variant — Smart / Pure K / Adventure X</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹35,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 21 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Honda Cars India Ltd</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Elevate — ZX Block / ZX N/R MT/CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹2,22,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-special">Market offer</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026 | Per ICICI Bank customer</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Elevate — ZX + ZX ADV MT/CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,82,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Elevate — VX MT/CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,64,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Elevate — V MT/CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,27,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Elevate — S MT/CVT IVN</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,13,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda City — VX CVT & V Sports</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,51,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda City — ZX MT & CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,56,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda City — e:HEV (MY23)</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,47,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda City — e:HEV (MY 26)</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,37,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda City-V CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹90,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Amaze — V MT/CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹19,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Amaze — VX MT/CVT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹40,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Honda Amaze — ZX MT</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹97,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Honda Cars India</div>
+      <div class="oem-model">Sonet / Syros / Carens / Clavis ICE &amp; Clavis EV</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹35,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Kia India Pvt Ltd</div>
+  <div class="oem-grid">
+    <div class="oem-card">
+      <div class="oem-manufacturer">Kia India</div>
+      <div class="oem-model">Carens Clavis / Sonet</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹40,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-special">Market offer</div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026 | Per ICICI Bank customers</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Kia India</div>
+      <div class="oem-model">Carens Clavis</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹80,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Kia India</div>
+      <div class="oem-model">Carens Clavis EV</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹90,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-models-list"><span class="oem-model-tag oem-ev-tag">⚡ Electric Vehicle</span></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+    <div class="oem-card">
+      <div class="oem-manufacturer">Kia India</div>
+      <div class="oem-model">Carnival</div>
+      <div><div class="oem-discount"><span class="oem-discount-val">Up to ₹1,50,000</span><span class="oem-discount-lbl">Benefit</span></div></div>
+      <div class="oem-validity">⏱ Valid: 31 May 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ELIGIBILITY & DOCS TAB ═══════ -->
+<div id="tab-eligibility" class="tab-content">
+  <div class="section-hero">
+    <div>
+      <h2>✅ ELIGIBILITY & DOCUMENTATION</h2>
+      <p>ICICI Bank Car Loan — Who qualifies and what you need</p>
+    </div>
+  </div>
+
+  <div class="sec-div">Core Eligibility Criteria</div>
+  <div class="elig-grid">
+    <div class="elig-card">
+      <div class="elig-icon">🎂</div>
+      <div>
+        <div class="elig-title">Age</div>
+        <div class="elig-desc">21 to 65 years. Applicants near max age may need stronger repayment proof.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">💼</div>
+      <div>
+        <div class="elig-title">Employment Type</div>
+        <div class="elig-desc">Salaried, Self-Employed Professionals, Self-Employed Non-Professionals, Entities, Partnership Firms, Pvt/Public Ltd Companies.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">📊</div>
+      <div>
+        <div class="elig-title">Credit Score</div>
+        <div class="elig-desc">Minimum CIBIL score of 700+. Score ≥750 gets best interest rates. Higher score = faster approval + lower ROI.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">💰</div>
+      <div>
+        <div class="elig-title">Income</div>
+        <div class="elig-desc">Must meet minimum income threshold set by ICICI Bank. Adding co-applicant spouse income can increase eligibility.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">🏦</div>
+      <div>
+        <div class="elig-title">Employment Stability</div>
+        <div class="elig-desc">Minimum employment duration required. Salaried: permanent status preferred. Self-Employed: 2+ years business continuity.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">⚖️</div>
+      <div>
+        <div class="elig-title">Debt-to-Income Ratio</div>
+        <div class="elig-desc">Existing loans & credit card balances factored in. Manageable DTI ratio required. Lower existing debt = better eligibility.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">🚗</div>
+      <div>
+        <div class="elig-title">Loan Amount</div>
+        <div class="elig-desc">Up to 100% of ex-showroom/on-road price. Minimum ₹1 Lakh. Max amount depends on income + credit profile.</div>
+      </div>
+    </div>
+    <div class="elig-card">
+      <div class="elig-icon">📅</div>
+      <div>
+        <div class="elig-title">Tenure</div>
+        <div class="elig-desc">New Car: 12–84 months. Pre-Owned Car: 24–84 months. Longer tenure = lower EMI but higher total interest.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-div" style="margin-top:32px">Documents Required</div>
+  <div class="docs-tabs">
+    <button class="doc-tab active" onclick="switchDocTab('salaried',this)">👔 Salaried</button>
+    <button class="doc-tab" onclick="switchDocTab('selfprof',this)">💼 Self-Employed Professional</button>
+    <button class="doc-tab" onclick="switchDocTab('selfnp',this)">🏪 Self-Employed Non-Professional</button>
+  </div>
+
+  <div id="doc-salaried" class="doc-content active">
+    <ul class="doc-list">
+      <li class="doc-item"><span class="doc-check">✓</span>Signed Application Form with photographs</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Identity Proof (Aadhaar / PAN / Passport)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Address Proof (Utility bill / Aadhaar)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Age Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Latest Salary Slip (last 3 months)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Form 16 / ITR (last 2 years)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Bank Statements (last 6 months)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Employment Stability Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Signature Verification Proof</li>
+    </ul>
+  </div>
+
+  <div id="doc-selfprof" class="doc-content">
+    <ul class="doc-list">
+      <li class="doc-item"><span class="doc-check">✓</span>Signed Application Form with photographs</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Identity Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Address Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Age Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Bank Statements (last 6 months)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Signature Verification</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Income Tax Returns — last 2 financial years</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Business Stability / Ownership Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Professional Degree Certificate</li>
+    </ul>
+  </div>
+
+  <div id="doc-selfnp" class="doc-content">
+    <ul class="doc-list">
+      <li class="doc-item"><span class="doc-check">✓</span>Signed Application Form</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Identity Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Address Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Age Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Bank Statements (last 6 months)</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Signature Verification</li>
+      <li class="doc-item"><span class="doc-check">✓</span>ITR — last 2 financial years + complete financial/audit report</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Business Stability / Ownership Proof</li>
+      <li class="doc-item"><span class="doc-check">✓</span>Business Registration Documents</li>
+    </ul>
+  </div>
+
+  <div class="banner info" style="margin-top:24px">
+    📱 <strong>100% Digital Process available!</strong> Submit documents via ICICI Bank website or iMobile Pay app. Track loan approval & disbursal status digitally. Pre-approved customers may get <strong>instant disbursal</strong>. Regular applications: 24–48 hours, subject to documentation & verification.
+  </div>
+</div>
+
+<!-- ═══════ CHARGES & POLICY TAB ═══════ -->
+<div id="tab-charges" class="tab-content">
+  <div class="calc-grid">
+    <div class="card">
+      <div class="card-title orange"><div class="card-title-icon">💸</div>Service Charges — New Car</div>
+      <div class="charge-row"><span class="charge-name">Documentation Charges</span><span class="charge-val">₹500</span></div>
+      <div class="charge-row"><span class="charge-name">RC Charges</span><span class="charge-val">₹600</span></div>
+      <div class="charge-row"><span class="charge-name">Stamp Duty</span><span class="charge-val">As per State Act</span></div>
+      <div class="charge-row"><span class="charge-name">GST on Charges</span><span class="charge-val">18% applicable</span></div>
+      <div class="charge-row"><span class="charge-name">Late Payment Charges</span><span class="charge-val" style="color:var(--red)">2% p.m. on overdue EMI</span></div>
+
+      <div class="sec-div" style="margin-top:18px">Foreclosure / Pre-Payment</div>
+      <div class="charge-row"><span class="charge-name">Full Foreclosure (within 24m)</span><span class="charge-val" style="color:var(--red)">3% of Outstanding + GST</span></div>
+      <div class="charge-row"><span class="charge-name">Part Payment (within 24m)</span><span class="charge-val" style="color:var(--red)">3%–6% + GST</span></div>
+      <div class="charge-row"><span class="charge-name">Foreclosure after 24 months</span><span class="charge-val" style="color:var(--green)">NIL</span></div>
+      <div class="charge-row"><span class="charge-name">Part Pre-payment after 24 months</span><span class="charge-val" style="color:var(--green)">NIL</span></div>
+      <div class="charge-row"><span class="charge-name">Floating Rate (MSE Small/Micro ≤₹50L)</span><span class="charge-val" style="color:var(--green)">NIL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">📌</div>Important Policy Points</div>
+      <ul class="aspect-list">
+        <li class="aspect-li"><div class="aspect-num">1</div><div class="aspect-text">Inbound pricing is <strong>40 bps lower</strong> than outbound grid (capped at MCLR)</div></li>
+        <li class="aspect-li"><div class="aspect-num">2</div><div class="aspect-text">Tenure &lt;36 months: Max rate as per grid applies</div></li>
+        <li class="aspect-li"><div class="aspect-num">3</div><div class="aspect-text">No rate deviation in ALPA/STP cases</div></li>
+        <li class="aspect-li"><div class="aspect-num">4</div><div class="aspect-text">Rate deviation authority as inbuilt in iLens — Rate & PF approval from single authority only</div></li>
+        <li class="aspect-li"><div class="aspect-num">5</div><div class="aspect-text" style="color:var(--gold)">🆕 From 15 May 2026: Tenure 61–84 months → <strong>+20 bps</strong> higher than existing grid</div></li>
+        <li class="aspect-li"><div class="aspect-num">6</div><div class="aspect-text" style="color:var(--gold)">🆕 From 15 May 2026: Tenure ≥85 months → <strong>+50 bps</strong> higher than existing grid</div></li>
+        <li class="aspect-li"><div class="aspect-num">7</div><div class="aspect-text">iLens implementation pending — manually apply above pricing for longer tenure loans</div></li>
+        <li class="aspect-li"><div class="aspect-num">8</div><div class="aspect-text">Pre-Owned inbound pricing: 2% lower than outbound, subject to minimum rate</div></li>
+        <li class="aspect-li"><div class="aspect-num">9</div><div class="aspect-text">Comprehensive insurance mandatory for loan disbursal. Car is primary security.</div></li>
+        <li class="aspect-li"><div class="aspect-num">10</div><div class="aspect-text">Customer Care (Toll-Free): <strong>1800-1080</strong> | Digital tracking via iMobile Pay app</div></li>
+      </ul>
+    </div>
+
+    <!-- Foreclosure Calculator -->
+    <div class="card full-col">
+      <div class="card-title orange"><div class="card-title-icon">🔢</div>Foreclosure / Part-Payment Estimator</div>
+      <div class="fc-grid">
+        <div>
+          <div class="form-group">
+            <div class="form-label">Outstanding Principal (₹)</div>
+            <input type="number" id="fc-principal" value="1000000" onchange="calcForeclosure()">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Months Elapsed (of loan)</div>
+            <input type="number" id="fc-months" value="18" min="1" onchange="calcForeclosure()">
+          </div>
+          <div class="form-group">
+            <div class="form-label">Payment Type</div>
+            <select id="fc-type" onchange="calcForeclosure()">
+              <option value="full">Full Foreclosure</option>
+              <option value="part">Part Payment</option>
+            </select>
+          </div>
+          <button class="calc-btn" onclick="calcForeclosure()">⚡ ESTIMATE CHARGES</button>
+        </div>
+        <div class="result-hero">
+          <div class="result-lbl">Applicable Charge</div>
+          <div class="result-big" id="fc-charge">₹0</div>
+          <div class="metrics-grid">
+            <div class="metric"><div class="metric-val" id="fc-pct">0%</div><div class="metric-lbl">Charge Rate</div></div>
+            <div class="metric"><div class="metric-val orange" id="fc-gst">₹0</div><div class="metric-lbl">+ GST (18%)</div></div>
+            <div class="metric"><div class="metric-val cyan" id="fc-total">₹0</div><div class="metric-lbl">Total Payable</div></div>
+            <div class="metric"><div class="metric-val green" id="fc-status">—</div><div class="metric-lbl">Status</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ RATE GRID TAB ═══════ -->
+<div id="tab-grid-ref" class="tab-content">
+  <div class="banner orange">
+    📋 Reference grid for Outbound Channel. Grid applicable for 36–84 months. For ALDD/ALPA/STP rates, refer to second table. <strong>New tenure surcharges apply from 15 May 2026.</strong>
+  </div>
+
+  <div class="sec-div">New Car — Outbound Standard Grid (Min Grid Rate)</div>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr><th style="text-align:left">Segment / CIBIL</th><th>Upto ₹14.99L</th><th>₹15–29.99L</th><th>≥₹30L</th><th>Max Rate / PF</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="seg-cell">≥750 & Entities (CMR ≤6) / Fleet (>10 Cars)</td><td>9.00%</td><td>8.90%</td><td>8.80%</td><td>10.50%</td></tr>
+        <tr><td class="seg-cell">730–749 / Entities CMR 7–9</td><td>9.25%</td><td>9.15%</td><td>9.00%</td><td>10.80%</td></tr>
+        <tr><td class="seg-cell">&lt;730 / -1 / 0 / Blank / Fleet (non FTU) / Commercial</td><td>9.60%</td><td>9.50%</td><td>9.30%</td><td>10.80%</td></tr>
+        <tr><td class="seg-cell">FTU / AIP & Any Other Segment</td><td>10.00%</td><td>9.95%</td><td>9.95%</td><td>11.20%</td></tr>
+        <tr class="gold-row"><td class="seg-cell" style="color:var(--gold)">Minimum Processing Fee</td><td>₹3,999</td><td>₹4,999</td><td>₹5,999</td><td>2% or ₹20,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-div">ALDD / ALPA / STP — New Car Grid</div>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead><tr><th style="text-align:left">Channel</th><th>Upto ₹14.99L</th><th>₹15–29.99L</th><th>≥₹30L</th></tr></thead>
+      <tbody>
+        <tr><td class="seg-cell">ALDD / ALPA / STP for New Car</td><td>8.60%</td><td>8.50%</td><td>8.40%</td></tr>
+        <tr class="gold-row"><td class="seg-cell" style="color:var(--gold)">PF — ALPA/STP (iLens Journey)</td><td>₹3,999</td><td>₹4,999</td><td>₹5,999</td></tr>
+        <tr class="gold-row"><td class="seg-cell" style="color:var(--gold)">PF — ALDD</td><td colspan="3">₹3,499 (flat)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-div">Elite Corporates (Valid till 31 May 2026)</div>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead><tr><th style="text-align:left">Segment / CIBIL</th><th>Upto ₹14.99L</th><th>₹15–29.99L</th><th>≥₹30L</th></tr></thead>
+      <tbody>
+        <tr><td class="seg-cell">ALPA or ≥750 & Entities (CMR ≤6)</td><td>8.45%</td><td>8.35%</td><td>8.25%</td></tr>
+        <tr><td class="seg-cell">730–749 / Entities CMR 7–9</td><td>8.85%</td><td>8.75%</td><td>8.60%</td></tr>
+        <tr><td class="seg-cell">&lt;730 / -1 / 0 & Blank</td><td>9.20%</td><td>9.10%</td><td>8.90%</td></tr>
+        <tr class="gold-row"><td class="seg-cell" style="color:var(--gold)">PF ALPA/STP (iLens)</td><td>₹3,499</td><td>₹3,999</td><td>₹4,999</td></tr>
+        <tr class="gold-row"><td class="seg-cell" style="color:var(--gold)">PF — ALDD</td><td colspan="3">₹3,499 (flat)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-div">Pre-Owned Car — Outbound Grid (24–84 months)</div>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead><tr><th style="text-align:left">Segment / CIBIL</th><th>Upto ₹9.99L</th><th>₹10–19.99L</th><th>≥₹20L</th><th>Max Rate / PF</th></tr></thead>
+      <tbody>
+        <tr><td class="seg-cell">≥750 & Entities (CMR ≤6)</td><td>13.50%</td><td>13.00%</td><td>12.75%</td><td rowspan="3">16.50%</td></tr>
+        <tr><td class="seg-cell">730–749 / Entities CMR 7–9</td><td>13.75%</td><td>13.50%</td><td>13.00%</td></tr>
+        <tr><td class="seg-cell">&lt;730 / 0 / -1 & Blank</td><td>14.25%</td><td>14.00%</td><td>13.50%</td></tr>
+        <tr class="gold-row"><td class="seg-cell" style="color:var(--gold)">Minimum Rate</td><td>10.50%</td><td>10.00%</td><td>9.75%</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="banner gold" style="margin-top:20px">
+    ⚠️ <strong>Tenure Surcharge (Effective 15 May 2026):</strong>
+    Tenure 61–84 months → <strong>+20 bps</strong> above grid rate &nbsp;|&nbsp;
+    Tenure ≥85 months → <strong>+50 bps</strong> above grid rate.
+    iLens implementation pending — apply manually until notified.
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-logo">ICICI BANK</div>
+  <p>Auto Loan Intelligence Hub • Voice Strategy Team • May 2026 Pricing Grid<br>
+  Rate grid subject to change. All offers valid till 31 May 2026 unless stated otherwise.<br>
+  ICICI Bank is a Scheduled Commercial Bank regulated by the Reserve Bank of India.<br>
+  Customer Care: <strong>1800-1080</strong> (Toll Free) | Apply online via <strong>iMobile Pay</strong></p>
+</footer>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script>
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const fmtPct = n => n.toFixed(2) + '%';
+
+/* ─── HELPERS ─── */
+function calcEMI(p, roi, n) {
+  if (!n || !roi) return p / (n || 1);
+  const r = roi / 1200;
+  return p * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+}
+function buildAmort(p, roi, n, max = 12) {
+  const r = roi / 1200, emi = calcEMI(p, roi, n);
+  let bal = p; const rows = [];
+  for (let i = 1; i <= Math.min(n, max); i++) {
+    const int = bal * r, prin = emi - int;
+    bal = Math.max(0, bal - prin);
+    rows.push({ m: i, emi, prin, int, bal });
+  }
+  return rows;
+}
+function renderAmort(id, rows) {
+  document.getElementById(id).innerHTML = rows.map((r, i) =>
+    `<tr class="${i === 0 ? 'highlight' : ''}">
+      <td>${r.m}</td><td>${fmt(r.emi)}</td>
+      <td>${fmt(r.prin)}</td><td>${fmt(r.int)}</td>
+      <td>${fmt(r.bal)}</td>
+    </tr>`).join('');
+}
+
+/* ─── SYNC ─── */
+function syncAmount(p) {
+  const v = document.getElementById(p + '-amount-range').value;
+  document.getElementById(p + '-amount').value = v;
+  document.getElementById(p + '-amount-lbl').textContent = '₹' + (v / 1e5).toFixed(0) + 'L';
+  updateRangeStyle(p + '-amount-range');
+}
+function syncFromInput(p) {
+  const v = document.getElementById(p + '-amount').value;
+  document.getElementById(p + '-amount-range').value = v;
+  document.getElementById(p + '-amount-lbl').textContent = '₹' + (v / 1e5).toFixed(0) + 'L';
+  updateRangeStyle(p + '-amount-range');
+}
+function syncTenure(p) {
+  const v = document.getElementById(p + '-tenure-range').value;
+  document.getElementById(p + '-tenure').value = v;
+  document.getElementById(p + '-tenure-lbl').textContent = v + ' Months';
+  updateRangeStyle(p + '-tenure-range');
+}
+function syncTenureFromInput(p) {
+  const v = document.getElementById(p + '-tenure').value;
+  document.getElementById(p + '-tenure-range').value = v;
+  document.getElementById(p + '-tenure-lbl').textContent = v + ' Months';
+  updateRangeStyle(p + '-tenure-range');
+}
+function updateRangeStyle(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const pct = (el.value - el.min) / (el.max - el.min) * 100;
+  el.style.setProperty('--pct', pct + '%');
+}
+
+/* ─── NEW CAR ─── */
+function getNewCarROI(seg, ch, amt, ten) {
+  const og = { '750_fleet': [9.00, 8.90, 8.80, 10.50], '730_749': [9.25, 9.15, 9.00, 10.80], 'lt730': [9.60, 9.50, 9.30, 10.80], 'ftu': [10.00, 9.95, 9.95, 11.20] };
+  const pfs = [3999, 4999, 5999];
+  let br = amt < 15 ? 0 : amt < 30 ? 1 : 2;
+  let roi, pf, maxRate = null, brLbl = br === 0 ? 'Upto ₹14.99L' : br === 1 ? '₹15–29.99L' : '≥₹30L';
+
+  if (ch === 'outbound') { roi = og[seg][br]; pf = '₹' + pfs[br].toLocaleString('en-IN'); maxRate = og[seg][3]; }
+  else if (ch === 'inbound') { roi = og[seg][br] - 0.40; pf = '₹' + pfs[br].toLocaleString('en-IN'); maxRate = og[seg][3]; }
+  else if (ch === 'aldd') {
+    roi = [8.60, 8.50, 8.40][br];
+    pf = br === 0 ? '₹3,499' : br === 1 ? '₹4,999' : '₹5,999';
+  } else {
+    const eg = { '750_fleet': [8.45, 8.35, 8.25], '730_749': [8.85, 8.75, 8.60], 'lt730': [9.20, 9.10, 8.90], 'ftu': [9.20, 9.10, 8.90] };
+    roi = (eg[seg] || eg['ftu'])[br];
+    pf = br === 0 ? '₹3,499' : br === 1 ? '₹3,999' : '₹4,999';
+  }
+
+  let adj = 0, notice = '';
+  if (ten >= 61 && ten <= 84) { adj = 0.20; notice = `⚠️ Tenure ${ten}m (61–84m): +20 bps from 15 May 2026. Applied ROI = ${fmtPct(roi + adj)}`; }
+  else if (ten >= 85) { adj = 0.50; notice = `⚠️ Tenure ${ten}m (≥85m): +50 bps from 15 May 2026. Applied ROI = ${fmtPct(roi + adj)}`; }
+  roi += adj;
+  return { roi, pf, maxRate, notice, brLbl };
+}
+
+function calcNewCar() {
+  const seg = document.getElementById('nc-segment').value;
+  const ch = document.getElementById('nc-channel').value;
+  const amt = parseFloat(document.getElementById('nc-amount').value) || 0;
+  const ten = parseInt(document.getElementById('nc-tenure').value) || 0;
+  const { roi, pf, maxRate, notice, brLbl } = getNewCarROI(seg, ch, amt / 1e5, ten);
+  const emi = calcEMI(amt, roi, ten);
+  const tot = emi * ten, int = tot - amt;
+  const prinPct = Math.round(amt / tot * 100);
+
+  document.getElementById('nc-emi').textContent = fmt(emi);
+  document.getElementById('nc-roi').textContent = fmtPct(roi);
+  document.getElementById('nc-pf').textContent = pf;
+  document.getElementById('nc-bracket').textContent = brLbl;
+  document.getElementById('nc-max-rate').textContent = maxRate ? fmtPct(maxRate) : 'As agreed';
+  document.getElementById('nc-total-interest').textContent = fmt(int);
+  document.getElementById('nc-total-payment').textContent = fmt(tot);
+  document.getElementById('nc-emi-lakh').textContent = fmt(calcEMI(1e5, roi, ten));
+  document.getElementById('nc-cost-ratio').textContent = (int / amt * 100).toFixed(1) + '%';
+  document.getElementById('nc-prin-pct').textContent = prinPct + '%';
+  document.getElementById('nc-int-pct').textContent = (100 - prinPct) + '%';
+  document.getElementById('nc-prin-bar').style.width = prinPct + '%';
+
+  const n = document.getElementById('nc-tenure-notice');
+  n.textContent = notice; n.style.display = notice ? 'block' : 'none';
+  renderAmort('nc-amort-body', buildAmort(amt, roi, ten));
+}
+
+/* ─── USED CAR ─── */
+function calcUsedCar() {
+  const seg = document.getElementById('uc-segment').value;
+  const ch = document.getElementById('uc-channel').value;
+  const amt = parseFloat(document.getElementById('uc-amount').value) || 0;
+  const ten = parseInt(document.getElementById('uc-tenure').value) || 0;
+  const aL = amt / 1e5;
+  const grid = { '750': [13.50,13.00,12.75], '730_749': [13.75,13.50,13.00], 'lt730': [14.25,14.00,13.50] };
+  const mins = [10.50, 10.00, 9.75];
+  let br = aL < 10 ? 0 : aL < 20 ? 1 : 2;
+  let brLbl = br === 0 ? 'Upto ₹9.99L' : br === 1 ? '₹10–19.99L' : '≥₹20L';
+  let roi;
+
+  if (ch === 'outbound') roi = grid[seg][br];
+  else if (ch === 'inbound') roi = Math.max(grid[seg][br] - 2.00, mins[br]);
+  else if (ch === 'alpa_stp') roi = mins[br];
+  else if (ch === 'icici_emp') roi = 9.75;
+  else roi = 10.00;
+
+  const emi = calcEMI(amt, roi, ten);
+  const tot = emi * ten, int = tot - amt;
+
+  document.getElementById('uc-emi').textContent = fmt(emi);
+  document.getElementById('uc-roi').textContent = fmtPct(roi);
+  document.getElementById('uc-min-rate').textContent = fmtPct(mins[br]);
+  document.getElementById('uc-bracket').textContent = brLbl;
+  document.getElementById('uc-total-interest').textContent = fmt(int);
+  document.getElementById('uc-total-payment').textContent = fmt(tot);
+  document.getElementById('uc-emi-lakh').textContent = fmt(calcEMI(1e5, roi, ten));
+  document.getElementById('uc-total-interest2').textContent = (int / amt * 100).toFixed(1) + '%';
+  renderAmort('uc-amort-body', buildAmort(amt, roi, ten));
+}
+
+/* ─── ICICI GROUP ─── */
+function calcICICIGroup() {
+  const co = document.getElementById('ig-company').value;
+  const ct = document.getElementById('ig-car-type').value;
+  const amt = parseFloat(document.getElementById('ig-amount').value) || 0;
+  const ten = parseInt(document.getElementById('ig-tenure').value) || 0;
+  let roi, pf;
+
+  if (ct === 'new') { roi = amt > 2e6 ? 8.20 : 8.35; pf = 'Nil'; }
+  else { roi = 9.75; pf = '₹0'; }
+
+  const emi = calcEMI(amt, roi, ten);
+  const tot = emi * ten, int = tot - amt;
+  const std = calcEMI(amt, 9.00, ten) * ten;
+
+  document.getElementById('ig-emi').textContent = fmt(emi);
+  document.getElementById('ig-roi').textContent = fmtPct(roi);
+  document.getElementById('ig-pf').textContent = pf;
+  document.getElementById('ig-code').textContent = co;
+  document.getElementById('ig-total-interest').textContent = fmt(int);
+  document.getElementById('ig-total-payment').textContent = fmt(tot);
+  document.getElementById('ig-savings').textContent = std - tot > 0 ? fmt(std - tot) : '₹0';
+  document.getElementById('ig-emi-lakh').textContent = fmt(calcEMI(1e5, roi, ten));
+}
+
+/* ─── FORECLOSURE ─── */
+function calcForeclosure() {
+  const prin = parseFloat(document.getElementById('fc-principal').value) || 0;
+  const mo = parseInt(document.getElementById('fc-months').value) || 0;
+  const tp = document.getElementById('fc-type').value;
+  let pct = 0, status = 'NIL';
+
+  if (mo > 24) { pct = 0; status = 'NIL (Post 24m)'; }
+  else if (tp === 'full') { pct = 3; status = 'Chargeable'; }
+  else { pct = 4.5; status = 'Chargeable'; }
+
+  const charge = prin * pct / 100, gst = charge * 0.18;
+  document.getElementById('fc-pct').textContent = pct === 0 ? 'NIL' : pct + '%';
+  document.getElementById('fc-charge').textContent = fmt(charge);
+  document.getElementById('fc-gst').textContent = fmt(gst);
+  document.getElementById('fc-total').textContent = fmt(charge + gst);
+  const el = document.getElementById('fc-status');
+  el.textContent = status;
+  el.className = 'metric-val ' + (pct === 0 ? 'green' : 'red');
+}
+
+/* ─── TAB SWITCHING ─── */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function switchDocTab(name, btn) {
+  document.querySelectorAll('.doc-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('doc-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+/* ─── INIT RANGE STYLES ─── */
+function initRanges() {
+  document.querySelectorAll('input[type="range"]').forEach(r => {
+    const pct = (r.value - r.min) / (r.max - r.min) * 100;
+    r.style.setProperty('--pct', pct + '%');
+  });
+}
+
+/* ─── PARTICLES ─── */
+function spawnParticles() {
+  const colors = ['var(--o)', 'var(--cyan)', 'var(--violet)', 'var(--lime)', 'var(--pink)', 'var(--gold)'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 3 + 1;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      left:${Math.random() * 100}vw;
+      --dx:${(Math.random() - 0.5) * 120}px;
+      animation-duration:${Math.random() * 12 + 8}s;
+      animation-delay:${Math.random() * 10}s;
+      opacity:0.4;
+    `;
+    document.body.appendChild(p);
+  }
+}
+
+// Init
+initRanges();
+spawnParticles();
+calcNewCar();
+calcUsedCar();
+calcICICIGroup();
+calcForeclosure();
+</script>
+</body>
+</html>
